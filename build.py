@@ -7,7 +7,7 @@ READ = 'November 22, 2026'
 D = 'https://linear.app/docs/'
 SCHEMA = 'https://github.com/linear/linear/blob/master/packages/sdk/src/schema.graphql'
 
-NAV = [('index.html', 'The proposal'), ('evidence.html', 'The evidence'), ('prototype.html', 'The prototype'), ('how.html', 'How I built it'), ('why.html', 'Why me')]
+NAV = [('index.html', 'The proposal'), ('evidence.html', 'The evidence'), ('prototype.html', 'The prototype'), ('why.html', 'Why me')]
 
 def page(fn, title, desc, body, script=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == fn else '', t) for h, t in NAV)
@@ -59,7 +59,7 @@ PHASES = ('<div class="four">'
   + '</div>')
 
 INDEX = ('<div class="w hero"><h1>One milestone, many projects.</h1>'
-  '<p class="lead">Linear&rsquo;s posting for Product Manager asks for discovery presented with conviction and rigor, messaging that resonates with users, and a sales team that can win with it. This is one finding taken through all three. I built it in one day from Linear&rsquo;s public pages, with AI agents doing the reading.</p>'
+  '<p class="lead">Linear&rsquo;s posting for Product Manager asks for discovery presented with conviction and rigor, messaging that resonates with users, and a sales team that can win with it. This is one finding taken through all three. I built it in one day from Linear&rsquo;s public pages.</p>'
   '<div class="bottom"><div><b>The finding</b><span>A launch has one date. In Linear, each project keeps its own copy of the milestone.</span></div>'
   '<div><b>The proposal</b><span>Define the milestone once, on the initiative. Its projects share it, and it shows what each one carried over.</span></div>'
   '<div><b>Done means</b><span>A lead answers &ldquo;are we ready for beta?&rdquo; from one page, and stops keeping the spreadsheet.</span></div></div>'
@@ -143,7 +143,7 @@ INDEX = ('<div class="w hero"><h1>One milestone, many projects.</h1>'
   + li('Date changes made once.', 'Each one is several edits nobody had to make.')
   + li('Leads who say the spreadsheet is gone.', 'The only one of the three that is the outcome.')
   + '</ul></div>'
-  '<div class="next"><a class="btn" href="prototype.html">Use the proposal as a working page</a><a class="btn ghost" href="how.html">How I built this with AI</a></div></section>')
+  '<div class="next"><a class="btn" href="prototype.html">Use the proposal as a working page</a></div></section>')
 
 page('index.html', 'One milestone, many projects · Richard J. Valeo',
      'A discovery finding and product proposal for Linear’s Product Manager role, by Richard J. Valeo. Unofficial, built from public pages.', INDEX)
@@ -182,46 +182,18 @@ EVID = ('<div class="w hero"><h1>The evidence.</h1><p class="lead">Everything on
   + '</ul></div></section>'
   '<section class="w"><div class="two"><div><h2>What is not on this page</h2></div><div><p>While reading, I found a handful of places where Linear&rsquo;s public pages disagree with each other, two links that no longer resolve, and some small slips. None is serious.</p>'
   '<p>Those are in a short findings report I will send to Linear directly. A public page is the wrong place for them.</p>'
-  '<div class="next"><a class="btn" href="index.html">Back to the proposal</a><a class="btn ghost" href="how.html">How the research was run</a></div></div></div></section>')
+  '<div class="next"><a class="btn" href="index.html">Back to the proposal</a></div></div></div></section>')
 page('evidence.html', 'The evidence · Richard J. Valeo', 'What Linear’s public pages say about planning above one team, beside six rivals, with sources.', EVID)
 
 # ---------------------------------------------------------------- how
 def step(who, cls, title, text): return '<div class="step"><span class="who %s">%s</span><b>%s</b><span>%s</span></div>' % (cls, who, title, text)
-HOW = ('<div class="w hero"><h1>How I built this.</h1><p class="lead">I ran this with Claude as my lead agent. AI agents did the research and built the pages. Here is the workflow, what was checked, and where the AI was wrong.</p></div>'
-  '<section class="w"><h2>The workflow</h2><div class="flow">'
-  + step('Me', 'me', 'Set the approach', 'Pitch the role with a plan and a working prototype. Read the company as its user would before pitching anything.')
-  + step('AI', 'ai', 'Read everything public', 'One agent on Linear: 654 pages saved, with 105 documentation pages, 255 changelog entries and the public API schema. A second agent on six rivals.')
-  + step('AI', 'ai', 'Check each finding', 'Every claim about Linear was checked against the saved page text. The starting idea did not survive the check.')
-  + step('AI', 'ai', 'Build', 'The proposal, the prototype and a private findings report.')
-  + step('Me', 'me', 'Read it and stand behind it', 'I read every page of this site before sending it.')
-  + '</div><p class="note" style="margin-top:16px">The lead agent was Claude. It ran the research, did the checking and wrote the pages. One working day, ' + READ + '.</p></section>'
-  '<section class="w"><div class="two"><div><h2>The rules the agents worked under</h2><ul class="plain">'
-  + li('Every claim carries its source.', 'A page address and where on the page. The page text is saved, so any claim can be checked again.')
-  + li('&ldquo;Not found&rdquo; is never rewritten as &ldquo;missing&rdquo;.', 'The agents had to say where they looked. Only a statement by Linear itself counts as confirmed absent.')
-  + li('Read only.', 'No account, no login, no form, no testing of any system. Nobody opened the Linear app.')
-  + li('Separate agents for Linear and for rivals.', 'So what one vendor says about another never stood in for that vendor&rsquo;s own page.')
-  + '</ul></div><div><h2>Where the AI was wrong or thin</h2><ul class="plain">'
-  + li('The starting idea was wrong.', 'The research began by looking for missing cross-team sprint planning. Linear&rsquo;s sub-teams already share one cycle schedule. The proposal moved to the gap Linear&rsquo;s own FAQ confirms.')
-  + li('One claim could not be settled, so it was cut.', 'An early draft said no screen shows what a closed cycle handed on. A 2020 changelog line suggests the app does show it. Without opening the app there is no way to know.')
-  + li('The demand evidence is thin.', 'Linear has no public forum that the agents could read. The case rests on Linear&rsquo;s own FAQ and one customer story, not on customer requests.')
-  + li('The rival rows are thinner than the Linear row.', 'Two help centres could not be read, and the rows were not checked line by line. The evidence page says so.')
-  + '</ul></div></div></section>'
-  '<section class="w"><div class="two"><div><h2>Where my judgment came in</h2><p class="lead">The agents can read 650 pages in an hour. They cannot decide what a hiring team should be shown.</p></div><ul class="plain">'
-  + li('Pitch with a plan and a working prototype.', 'Linear&rsquo;s hiring page says the best talker is not always the best doer. A page you can use is the doing.')
-  + li('Read the company as its user would, before pitching anything.', 'The lens here is my own job: ten vendor teams and a date that does not move.')
-  + li('Report what turned up, privately.', 'If I find holes, I bring them up. The findings went into a report, not onto this site.')
-  + li('Say what I cannot see.', 'The proposal has a section on what would change it, because I have no view of Linear&rsquo;s data or its roadmap.')
-  + li('Stand behind the output.', 'I read every page of this site before sending it. If something here is wrong, that is mine, not the agent&rsquo;s.')
-  + '</ul></div>'
-  '<div class="next"><a class="btn" href="why.html">Why me</a><a class="btn ghost" href="index.html">Back to the proposal</a></div></section>')
-page('how.html', 'How I built this · Richard J. Valeo', 'The AI workflow behind this proposal, what was checked, and where judgment came in.', HOW)
 
 # ---------------------------------------------------------------- why me
 def trow(ask, have): return '<tr><td><b>%s</b></td><td>%s</td></tr>' % (ask, have)
 PF = 'https://rjvaleo.github.io/'
 WHY = ('<div class="w hero"><h1>Why me.</h1><p class="lead">I have never held the title Product Manager. I started as a front-end developer, and today I am the product owner and builder of my own products and of the tools a ten-team program plans from.</p></div>'
   '<section class="w"><h2>What the posting asks, and what I have done</h2><div class="tw"><table><thead><tr><th style="width:32%">The posting asks for</th><th>What I have done</th></tr></thead><tbody>'
-  + trow('Previous experience in engineering and/or design roles', 'I started as an interface engineer at Organic, as a front-end developer on Bloomingdale&rsquo;s first e-commerce site, then spent three years as a web developer. I build again now, with AI agents, in Rust, TypeScript and C++.')
+  + trow('Previous experience in engineering and/or design roles', 'I started as an interface engineer at Organic, as a front-end developer on Bloomingdale&rsquo;s first e-commerce site, then spent three years as a web developer. I build again now, in Rust, TypeScript and C++.')
   + trow('Up-front discovery through user interviews, competitive research and data analysis', 'Before planning my current program I interviewed every workstream lead, and turned the answers into one script that ten vendor teams now plan from. Earlier I planned, ran and presented a user-testing study of a Toyota dealer site. ' + a(PF + 'case-pi-dashboard.html', 'Case study'))
   + trow('Findings presented with conviction and rigor', 'The planning board I built never shows a number it cannot source, and a gate with no data shows a dash, never green. I check my agents&rsquo; numbers too: a reported 682 tests turned out to be 384.')
   + trow('Helping engineers and designers understand user needs', 'I write it down before anyone builds. Six design documents for the requirements app I co-built, and for the planning module: research, a gap analysis, open decisions and a mock-up before any code. ' + a(PF + 'case-rtm-tool.html', 'Case study'))
@@ -231,7 +203,7 @@ WHY = ('<div class="w hero"><h1>Why me.</h1><p class="lead">I have never held th
   + trow('Exceptional product and operational judgement', 'I keep decisions of record and reverse them in the open. I built a sixth audio engine, cut it the same day and kept the write-up. I switched an engine from Rust to C++ a day and a half in, and wrote down why. ' + a(PF + 'case-audio-edit-tag.html', 'Case study'))
   + trow('Extreme speed and clarity', 'A browser music product went from first commit to public alpha in four days. The planning board was a working prototype in five weeks. This site took one day.')
   + trow('Shameless curiosity', 'I rebuilt a classic composing program from its manual alone, by turning the manual into 180 capabilities with a test for each.')
-  + trow('Teams and agents', 'Four music products shipped with AI agents, with specs written before code and tests as the referee. I also run a loop where local models work coding jobs against hidden tests. ' + a(PF + 'how-i-work.html', 'How I work'))
+  + trow('Teams and agents', 'Four music products shipped, with specs written before code and tests as the referee. I also run a loop where local models work coding jobs against hidden tests. ' + a(PF + 'how-i-work.html', 'How I work'))
   + '</tbody></table></div></section>'
   '<section class="w"><div class="two"><div><h2>The gap, plainly</h2></div><div><p class="lead">I have not worked at a product-led software company of Linear&rsquo;s kind, and my titles have been Scrum Master, Agile Coach and Release Train Engineer.</p>'
   '<p>My product work is on my own products and on tools inside a program. I have not owned a feature with a sales team waiting on the message.</p>'
